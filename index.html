@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Combat</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.165.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.165.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Click-to-start overlay -->
+  <div id="overlay">
+    <h1>3D Combat</h1>
+    <p>마우스를 드래그하여 시점을 돌리세요</p>
+    <ul>
+      <li>WASD — 이동</li>
+      <li>마우스 / 스와이프 — 시점 전환</li>
+      <li>Space — 공격</li>
+      <li>Esc — 일시정지</li>
+    </ul>
+    <button id="play-btn">Click to Play</button>
+  </div>
+
+  <!-- Game over screen -->
+  <div id="game-over-screen" style="display:none;">
+    <h1 id="result-text">Game Over</h1>
+    <button id="restart-btn">다시 시작</button>
+  </div>
+
+  <!-- Speech bubble -->
+  <div id="speech-bubble">
+    <div class="bubble-text">자기소개 해보세요</div>
+  </div>
+
+  <!-- HUD elements -->
+  <div id="crosshair">+</div>
+
+  <div id="hit-flash"></div>
+
+  <div id="player-health-wrap">
+    <span class="health-label">HP</span>
+    <div id="player-health-bar-container">
+      <div id="player-health-bar"></div>
+    </div>
+    <span id="player-health-num">100</span>
+  </div>
+
+  <div id="enemy-health-wrap">
+    <span class="health-label">ENEMY</span>
+    <div id="enemy-health-bar-container">
+      <div id="enemy-health-bar"></div>
+    </div>
+    <span id="enemy-health-num">100</span>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
